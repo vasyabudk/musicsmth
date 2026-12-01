@@ -3,25 +3,23 @@ import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
 public class Player {
-    int x=90;
-    int y=70;
+    double x=90;
+    double y=70;
     int hp=3;
-
+    double timer=0;
     String key = new String();
 
 
 
     void Draw(ArrayList<ArrayList<Pixel>> w){
-        for(int i=x;i<=x+3;i++){
-            for(int j=y;j<=y+3;j++){
+        for(int i=(int) x;i<=(int) x+3;i++){
+            for(int j=(int) y;j<=(int) y+3;j++){
 
                 w.get(i).get(j).colorPlayer+=255 ;
             }
         }
     }
     void Move(int keyCode,long dtime,String type){
-
-
 
 
             if(keyCode==KeyEvent.VK_A){x-=2;}

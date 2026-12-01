@@ -12,12 +12,17 @@ public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatche
     long time;
     int keyCode;
     long  dtime;
+
+
     String typeOfEvent = new String();
     Player player=new Player();
+
+    ArrayList<lineAttack> line = new ArrayList<>();
     public MyPanel(Player player2) {
         addMouseListener(this);
 
         player=player2;
+
     }
 
     @Override
@@ -34,8 +39,13 @@ public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatche
         time = System.currentTimeMillis();
         dtime = time-ltime;
         ltime = time;
+        for(int i=0;i<line.size();i++){
+        line.get(i).wsq=wsq;
+        line.get(i).Update();
+        }
         player.Move(keyCode,dtime,typeOfEvent);
         player.Draw(wsq);
+        if(Math.random()>=0.8){line.add(new lineAttack(player,(int) (Math.random()*2+1),(int) (Math.random()*1000)));}
 
         for(int i=0;i<=380;i++){
 
