@@ -12,6 +12,7 @@ public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatche
     long time;
     int keyCode;
     long  dtime;
+    String typeOfEvent = new String();
     Player player=new Player();
     public MyPanel(Player player2) {
         addMouseListener(this);
@@ -33,8 +34,7 @@ public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatche
         time = System.currentTimeMillis();
         dtime = time-ltime;
         ltime = time;
-        System.out.println(dtime);
-        player.Move(keyCode,dtime);
+        player.Move(keyCode,dtime,typeOfEvent);
         player.Draw(wsq);
 
         for(int i=0;i<=380;i++){
@@ -43,7 +43,7 @@ public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatche
 
                 pixel=wsq.get(i).get(j);
                 g.setColor(pixel.Compute());
-                if(pixel.light>0){
+                if(pixel.light+pixel.colorPlayer>0 ){
 
                 pixel.Update();}
 
@@ -96,7 +96,14 @@ public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatche
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
-        keyCode = e.getKeyCode();
+        if(e.getID() == KeyEvent.KEY_RELEASED)
+        {typeOfEvent="0";}
+
+        if (e.getID() == KeyEvent.KEY_PRESSED) {
+            typeOfEvent = "pressed";
+            keyCode = e.getKeyCode();
+
+        }
         return false;
     }
 }
