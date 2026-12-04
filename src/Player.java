@@ -8,6 +8,10 @@ public class Player {
     int hp=3;
     double timer=0;
     String key = new String();
+    boolean w=false;
+    boolean a=false;
+    boolean d=false;
+    boolean s=false;
 
 
 
@@ -21,11 +25,10 @@ public class Player {
     }
     void Move(int keyCode,long dtime,String type){
 
-
-            if(keyCode==KeyEvent.VK_A){x-=2;}
-            if(keyCode==KeyEvent.VK_D){x+=2;}
-            if(keyCode==KeyEvent.VK_S){y+=2;}
-            if(keyCode==KeyEvent.VK_W){y-=2;}
+        if(a){x-=2;}
+        if(d){x+=2;}
+        if(s){y+=2;}
+        if(w){y-=2;}
         if(y<=14){y=14;}//        if(40<=gx   &&  1500>=gx && 70<=gy && 860>=gy){
         if(y>= 169){y=169;}
         if(x<=8){x=8;}

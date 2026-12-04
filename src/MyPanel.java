@@ -155,12 +155,19 @@ public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatche
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
+        keyCode=e.getKeyCode();
         if(e.getID() == KeyEvent.KEY_RELEASED)
-        {typeOfEvent="0";}
+        {if(keyCode==KeyEvent.VK_A){player.a=false;}
+            if(keyCode==KeyEvent.VK_S){player.s=false;}
+            if(keyCode==KeyEvent.VK_W){player.w=false;}
+            if(keyCode==KeyEvent.VK_D){player.d=false;}}
 
         if (e.getID() == KeyEvent.KEY_PRESSED) {
-            typeOfEvent = "pressed";
-            keyCode = e.getKeyCode();
+
+            if(keyCode==KeyEvent.VK_A){player.a=true;}
+            if(keyCode==KeyEvent.VK_S){player.s=true;}
+            if(keyCode==KeyEvent.VK_W){player.w=true;}
+            if(keyCode==KeyEvent.VK_D){player.d=true;}
 
         }
         return false;

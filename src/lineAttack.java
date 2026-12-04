@@ -27,7 +27,7 @@ public class lineAttack {
 
 
             for(int i=8;i<=300;i++){
-                for(int j = Math.max(14,cord/5-6); j<Math.min(172,cord/5+6); j++){
+                for(int j = Math.max(14,cord/5-6); j<=Math.min(172,cord/5+6); j++){
 
                     wsq.get(i).get(j).AttackRed=Math.max(Math.min(100,0.1*(timer)),wsq.get(i).get(j).AttackRed);
 
@@ -40,7 +40,7 @@ public class lineAttack {
 
 
             for(int i=14;i<=172;i++){
-                for(int j = Math.max(8,cord/5-6); j<Math.min(300,cord/5+6); j++){
+                for(int j = Math.max(8,cord/5-6); j<=Math.min(300,cord/5+6); j++){
 
                     wsq.get(j).get(i).AttackRed=Math.max(Math.min(100,0.1*(timer)),wsq.get(j).get(i).AttackRed);
 
@@ -54,7 +54,7 @@ public class lineAttack {
     void Attack(){
         if(type==1){
         for(int i=8;i<=300;i++){
-            for(int j=Math.max(14,cord/5-6);j<Math.min(860/5,cord/5+6);j++){
+            for(int j=Math.max(14,cord/5-6);j<=Math.min(860/5,cord/5+6);j++){
                 type=0;
                 wsq.get(i).get(j).light+= Math.sqrt(7-Math.abs(cord / 5 - j))*355;
 
@@ -69,7 +69,7 @@ public class lineAttack {
 
         if(type==2){
             for(int i=14;i<=172;i++){
-                for(int j=Math.max(8,cord/5-6);j<Math.min(300,cord/5+6);j++){
+                for(int j=Math.max(8,cord/5-6);j<=Math.min(300,cord/5+6);j++){
                     type=0;
                     wsq.get(j).get(i).light+= Math.sqrt(7-Math.abs(cord / 5 - j))*355;
                 }}
