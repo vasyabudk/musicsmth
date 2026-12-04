@@ -29,14 +29,32 @@ public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatche
 
         player=player2;
         attackPattern.add(new ArrayList<>(List.of(1,100,1000)));
-        attackPattern.add(new ArrayList<>(List.of(1,200,2000)));
-        attackPattern.add(new ArrayList<>(List.of(1,300,3000)));
-        attackPattern.add(new ArrayList<>(List.of(1,400,4000)));
-        attackPattern.add(new ArrayList<>(List.of(1,500,5000)));
-        attackPattern.add(new ArrayList<>(List.of(1,500,6000)));
-        attackPattern.add(new ArrayList<>(List.of(1,500,7000)));
-        attackPattern.add(new ArrayList<>(List.of(1,500,8000)));
-        attackPattern.add(new ArrayList<>(List.of(1,500,9000)));
+        attackPattern.add(new ArrayList<>(List.of(1,200,1100)));
+        attackPattern.add(new ArrayList<>(List.of(1,300,1200)));
+        attackPattern.add(new ArrayList<>(List.of(1,400,1300)));
+        attackPattern.add(new ArrayList<>(List.of(1,500,1400)));
+        attackPattern.add(new ArrayList<>(List.of(1,600,1500)));
+        attackPattern.add(new ArrayList<>(List.of(1,700,1600)));
+        attackPattern.add(new ArrayList<>(List.of(1,800,1700)));
+        attackPattern.add(new ArrayList<>(List.of(1,900,1800)));
+        attackPattern.add(new ArrayList<>(List.of(1,160,2000)));
+        attackPattern.add(new ArrayList<>(List.of(1,260,2100)));
+        attackPattern.add(new ArrayList<>(List.of(1,360,2200)));
+        attackPattern.add(new ArrayList<>(List.of(1,460,2300)));
+        attackPattern.add(new ArrayList<>(List.of(1,560,2400)));
+        attackPattern.add(new ArrayList<>(List.of(1,660,2500)));
+        attackPattern.add(new ArrayList<>(List.of(1,760,2600)));
+        attackPattern.add(new ArrayList<>(List.of(1,860,2700)));
+        attackPattern.add(new ArrayList<>(List.of(1,960,2800)));
+        attackPattern.add(new ArrayList<>(List.of(1,100,3000)));
+        attackPattern.add(new ArrayList<>(List.of(1,200,3100)));
+        attackPattern.add(new ArrayList<>(List.of(1,300,3200)));
+        attackPattern.add(new ArrayList<>(List.of(1,400,3300)));
+        attackPattern.add(new ArrayList<>(List.of(1,500,3400)));
+        attackPattern.add(new ArrayList<>(List.of(1,600,3500)));
+        attackPattern.add(new ArrayList<>(List.of(1,700,3600)));
+        attackPattern.add(new ArrayList<>(List.of(1,800,3700)));
+        attackPattern.add(new ArrayList<>(List.of(1,900,3800)));
     }
     public void setAttackPattern(){
         //System.out.println(ntime);
@@ -74,7 +92,7 @@ public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatche
         for(int i=1;i<=player.hp;i++){
             for(int x=5+i*5;x<=10+i*5;x++){
                 for(int y=5;y<=10;y++){
-                    wsq.get(x).get(y).colorPlayer=305;
+                    wsq.get(x).get(y).colorPlayer=200+Math.random()*100;
                 }
             }
         }
