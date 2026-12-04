@@ -61,15 +61,19 @@ public class lineAttack {
 
 
             }}
-            if(player.y-3>=Math.max(14,cord/5-6) && player.y<=Math.min(860/5,cord/5+6)){player.hp-=1;
+            if(player.y+3>=Math.max(14,cord/5-6) && player.y<=Math.min(860/5,cord/5+6)){player.hp-=1;
                 System.out.println(player.hp);}}
+
+
+
+
         if(type==2){
             for(int i=14;i<=172;i++){
                 for(int j=Math.max(8,cord/5-6);j<Math.min(300,cord/5+6);j++){
                     type=0;
                     wsq.get(j).get(i).light+= Math.sqrt(7-Math.abs(cord / 5 - j))*355;
                 }}
-            if(player.x-3>=Math.max(8,cord/5-6) && player.x<=Math.min(300,cord/5+6)){player.hp-=1;
+            if(player.x+3>=Math.max(8,cord/5-6) && player.x<=Math.min(300,cord/5+6)){player.hp-=1;
                 System.out.println(player.hp);}}
     }
 }

@@ -33,9 +33,13 @@ public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatche
         attackPattern.add(new ArrayList<>(List.of(1,300,3000)));
         attackPattern.add(new ArrayList<>(List.of(1,400,4000)));
         attackPattern.add(new ArrayList<>(List.of(1,500,5000)));
+        attackPattern.add(new ArrayList<>(List.of(1,500,6000)));
+        attackPattern.add(new ArrayList<>(List.of(1,500,7000)));
+        attackPattern.add(new ArrayList<>(List.of(1,500,8000)));
+        attackPattern.add(new ArrayList<>(List.of(1,500,9000)));
     }
     public void setAttackPattern(){
-        System.out.println(ntime);
+        //System.out.println(ntime);
         if(attackPattern.size()>0 ){
             if(attackPattern.get(0).get(2)<=ntime){
           line.add(new lineAttack(player,attackPattern.get(0).get(0),attackPattern.get(0).get(1)));
@@ -67,7 +71,13 @@ public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatche
         player.Move(keyCode,dtime,typeOfEvent);
         player.Draw(wsq);
 
-
+        for(int i=1;i<=player.hp;i++){
+            for(int x=5+i*5;x<=10+i*5;x++){
+                for(int y=5;y<=10;y++){
+                    wsq.get(x).get(y).colorPlayer=305;
+                }
+            }
+        }
         for(int i=0;i<=380;i++){
 
             for(int j=0;j<=200;j++){
