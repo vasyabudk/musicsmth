@@ -3,27 +3,46 @@ import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.BufferStrategy;
 import java.util.ArrayList;
+import java.util.List;
 
 public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatcher{ // наследуемся от базовой панели
 
     ArrayList<ArrayList<Pixel>> wsq = new ArrayList<>();
     Pixel pixel = new Pixel(0,0);
-    long ltime=0;
-    long time;
+    long ltime=System.currentTimeMillis();
+    long time=System.currentTimeMillis();
     int keyCode;
-    long  dtime;
+    long  dtime=0;
+    long ntime=0;
 
 
     String typeOfEvent = new String();
     Player player=new Player();
 
     ArrayList<lineAttack> line = new ArrayList<>();
+
+    ArrayList<ArrayList<Integer>> attackPattern= new ArrayList<>(); // type cord time
+
+
     public MyPanel(Player player2) {
         addMouseListener(this);
 
         player=player2;
-
+        attackPattern.add(new ArrayList<>(List.of(1,100,1000)));
+        attackPattern.add(new ArrayList<>(List.of(1,200,2000)));
+        attackPattern.add(new ArrayList<>(List.of(1,300,3000)));
+        attackPattern.add(new ArrayList<>(List.of(1,400,4000)));
+        attackPattern.add(new ArrayList<>(List.of(1,500,5000)));
     }
+    public void setAttackPattern(){
+        System.out.println(ntime);
+        if(attackPattern.size()>0 ){
+            if(attackPattern.get(0).get(2)<=ntime){
+          line.add(new lineAttack(player,attackPattern.get(0).get(0),attackPattern.get(0).get(1)));
+          attackPattern.remove(0);
+      }}
+    }
+
 
     @Override
     public void paint(Graphics g) {
@@ -39,13 +58,15 @@ public class MyPanel extends JFrame implements MouseListener  ,KeyEventDispatche
         time = System.currentTimeMillis();
         dtime = time-ltime;
         ltime = time;
+        ntime+=dtime;
+        setAttackPattern();
         for(int i=0;i<line.size();i++){
         line.get(i).wsq=wsq;
         line.get(i).Update();
         }
         player.Move(keyCode,dtime,typeOfEvent);
         player.Draw(wsq);
-        if(Math.random()>=0.8){line.add(new lineAttack(player,(int) (Math.random()*2+1),(int) (Math.random()*1000)));}
+
 
         for(int i=0;i<=380;i++){
 
